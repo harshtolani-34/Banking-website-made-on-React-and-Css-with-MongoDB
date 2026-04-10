@@ -1,38 +1,153 @@
-.App {
+/* App.css - Global styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+}
+
+/* ─── NAVBAR ─────────────────────────────── */
+.navbar {
+  background: #1a365d;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar-brand {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.navbar-links { display: flex; gap: 1.5rem; align-items: center; }
+.navbar-links a {
+  color: #bee3f8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.navbar-links a:hover { color: #fff; }
+.btn-logout {
+  background: #e53e3e;
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ─── PAGES ──────────────────────────────── */
+.page { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+
+/* ─── CARD ───────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* ─── FORM ───────────────────────────────── */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
+.form-group input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+.form-group input:focus { outline: none; border-color: #3182ce; }
+
+/* ─── BUTTONS ────────────────────────────── */
+.btn {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: #3182ce; color: #fff; width: 100%; margin-top: 0.5rem; }
+.btn-green  { background: #38a169; color: #fff; }
+.btn-red    { background: #e53e3e; color: #fff; }
+
+/* ─── ALERT ──────────────────────────────── */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+.alert-error   { background: #fed7d7; color: #c53030; }
+.alert-success { background: #c6f6d5; color: #276749; }
+
+/* ─── DASHBOARD ──────────────────────────── */
+.balance-card {
+  background: linear-gradient(135deg, #1a365d, #3182ce);
+  color: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
   text-align: center;
 }
+.balance-card h2 { font-size: 0.95rem; opacity: 0.8; margin-bottom: 0.5rem; }
+.balance-card .amount { font-size: 2.5rem; font-weight: 700; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.actions { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.action-box {
+  flex: 1;
+  min-width: 200px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
+.action-box h3 { margin-bottom: 1rem; font-size: 1rem; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ─── TRANSACTION LIST ───────────────────── */
+.tx-list { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.tx-list h3 { margin-bottom: 1rem; }
+.tx-item {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
 }
+.tx-item:last-child { border-bottom: none; }
+.tx-type { font-weight: 600; text-transform: capitalize; }
+.tx-deposit  { color: #38a169; }
+.tx-withdraw { color: #e53e3e; }
+.tx-date { font-size: 0.8rem; color: #718096; margin-top: 2px; }
+.tx-amount { font-weight: 700; font-size: 1.05rem; }
 
-.App-link {
-  color: #61dafb;
+/* ─── HOME PAGE ──────────────────────────── */
+.home-hero {
+  text-align: center;
+  padding: 4rem 1rem;
 }
+.home-hero h1 { font-size: 2.5rem; margin-bottom: 1rem; color: #1a365d; }
+.home-hero p  { color: #718096; font-size: 1.1rem; margin-bottom: 2rem; }
+.home-hero .actions-home { display: flex; justify-content: center; gap: 1rem; }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ─── AUTH PAGE ──────────────────────────── */
+.auth-wrap { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+.auth-wrap h2 { margin-bottom: 1.5rem; text-align: center; color: #1a365d; }
+.auth-wrap p  { text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #718096; }
+.auth-wrap a  { color: #3182ce; text-decoration: none; font-weight: 500; }
+
+@media (max-width: 600px) {
+  .balance-card .amount { font-size: 2rem; }
+  .actions { flex-direction: column; }
 }
